@@ -1,0 +1,104 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  background-color: #f8f9fa;
+  margin-bottom: 60px;
+}
+
+h2 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Navbar Custom Styles */
+.navbar-custom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 16px 32px;
+    margin-bottom: 24px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+.navbar-custom .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.navbar-custom .logo img {
+    width: 36px;
+    height: 36px;
+}
+.navbar-custom .search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    margin: 0 32px;
+    max-width: 500px;
+}
+.navbar-custom .search input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px 0 0 6px;
+    font-size: 16px;
+}
+.navbar-custom .search button {
+    padding: 8px 20px;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 500;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    font-size: 16px;
+}
+.navbar-custom .actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.navbar-custom .seller-btn {
+    padding: 8px 18px;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+}
+.navbar-custom .user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.navbar-custom .user-avatar {
+    width: 36px;
+    height: 36px;
+    background: #2563eb;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}

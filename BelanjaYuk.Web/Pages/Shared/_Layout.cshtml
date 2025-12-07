@@ -1,0 +1,53 @@
+﻿@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var userName = HttpContextAccessor.HttpContext?.Session.GetString("UserName");
+    var userRole = HttpContextAccessor.HttpContext?.Session.GetString("UserRole");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BelanjaYuk.Web</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BelanjaYuk.Web.styles.css" asp-append-version="true" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    @inject IHttpContextAccessor HttpContextAccessor
+    @{
+        var userName = HttpContextAccessor.HttpContext?.Session.GetString("UserName");
+    }
+
+    <nav class="navbar-custom">
+        <div class="logo">
+            <img src="/img/logo.png" alt="BelanjaYuk" />
+            <span style="font-weight:600;font-size:20px;">BelanjaYuk</span>
+        </div>
+        <form class="search" autocomplete="off">
+            <input type="text" placeholder="Cari barang apa? (misal: sepatu, headset, kopi)" />
+            <button type="submit">Cari</button>
+        </form>
+        <div class="actions">
+            <button class="seller-btn">Daftar Penjual</button>
+            <div class="user">
+                <div class="user-avatar">AK</div>
+                <span>Andi Kusuma</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <footer class="text-center mt-5 mb-3 text-muted">
+        <hr />
+        <small>&copy; @DateTime.Now.Year - BelanjaYuk Project</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

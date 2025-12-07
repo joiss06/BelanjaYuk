@@ -1,0 +1,39 @@
+@page "{id}"
+@model BelanjaYuk.Web.Pages.Product.ProductEditModel
+@{
+    ViewData["Title"] = "Edit Produk";
+}
+
+<h2>Edit Produk</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="InputProduct.IdProduct" />
+
+    <div class="mb-3">
+        <label class="form-label">Nama Produk</label>
+        <input asp-for="InputProduct.ProductName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Deskripsi</label>
+        <textarea asp-for="InputProduct.Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Harga</label>
+        <input asp-for="InputProduct.Price" type="number" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Stok</label>
+        <input asp-for="InputProduct.Stock" type="number" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Kategori</label>
+        <input asp-for="InputProduct.Category" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Simpan Perubahan</button>
+    <a asp-page="/Product/ProductList" class="btn btn-secondary">Kembali</a>
+</form>

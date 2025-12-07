@@ -1,0 +1,60 @@
+@page
+@model BelanjaYuk.Web.Pages.User.UserListModel
+@{
+    ViewData["Title"] = "User List";
+}
+
+<h2>User List</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (Model.Users == null || !Model.Users.Any())
+{
+    <p>No users found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.IdUser</td>
+                <td>@user.UserName</td>
+                <td>@user.Email</td>
+                <td>@($"{user.Firstname} {user.LastName}")</td>
+                <td>
+                    <a asp-page="/User/UserEdit" asp-route-id="@user.IdUser" class="btn btn-warning btn-sm">Edit</a>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@user.IdUser" style="display:inline;">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Yakin mau hapus user ini?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,98 @@
+﻿@page
+@model BelanjaYuk.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-bg-primary text-center p-3 shadow">
+            <h5>Total Users</h5>
+            <h3>@Model.TotalUsers</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-bg-success text-center p-3 shadow">
+            <h5>Total Products</h5>
+            <h3>@Model.TotalProducts</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-bg-warning text-center p-3 shadow">
+            <h5>Total Sellers</h5>
+            <h3>@(Model.TotalUsers > 0 ? Model.TotalUsers / 3 : 0)</h3>
+        </div>
+    </div>
+</div>
+
+<h4>Produk Terbaru</h4>
+<h4 class="mt-5">Grafik Produk per Kategori</h4>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <canvas id="categoryChart" height="100"></canvas>
+    </div>
+</div>
+
+@if (Model.LatestProducts.Any())
+{
+    <div class="row">
+        @foreach (var product in Model.LatestProducts)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    @if (!string.IsNullOrEmpty(product.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" class="card-img-top" alt="@product.ProductName" style="height: 200px; object-fit: cover;" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@product.ProductName</h5>
+                        <p class="card-text text-muted">@product.Category</p>
+                        <p class="fw-bold text-primary">Rp @product.Price</p>
+                        <a asp-page="/Product/ProductEdit" asp-route-id="@product.IdProduct" class="btn btn-sm btn-outline-primary">Detail</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">Belum ada produk yang tersedia.</p>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Ambil data dari model Razor
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ProductPerCategory.Keys));
+        const values = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ProductPerCategory.Values));
+
+        const ctx = document.getElementById('categoryChart').getContext('2d');
+        const categoryChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Jumlah Produk',
+                    data: values,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgb(54, 162, 235)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

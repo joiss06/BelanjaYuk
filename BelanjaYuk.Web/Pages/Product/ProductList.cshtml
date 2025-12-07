@@ -1,0 +1,67 @@
+@page
+@using BelanjaYuk.Web.Models
+@model BelanjaYuk.Web.Pages.Product.ProductListModel
+@{
+    ViewData["Title"] = "Daftar Produk";
+}
+
+<h2>Daftar Produk</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<p>
+    <a asp-page="ProductAdd" class="btn btn-primary">+ Tambah Produk</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Gambar</th>
+            <th>Nama</th>
+            <th>Deskripsi</th>
+            <th>Harga</th>
+            <th>Stok</th>
+            <th>Kategori</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Products)
+    {
+        <tr>
+            <td>
+                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                {
+                    <img src="@item.ImageUrl" alt="Product Image" width="80" height="80" style="object-fit:cover;border-radius:8px;" />
+                }
+                else
+                {
+                    <span class="text-muted">No image</span>
+                }
+            </td>
+            <td>@item.ProductName</td>
+            <td>@item.Description</td>
+            <td>@item.Price</td>
+            <td>@item.Stock</td>
+            <td>@item.Category</td>
+            <td>
+                <a asp-page="ProductEdit" asp-route-id="@item.IdProduct" class="btn btn-warning btn-sm">Edit</a>
+                <form method="post" asp-page-handler="Delete" asp-route-id="@item.IdProduct" style="display:inline">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </td>
+            <form method="post" asp-page="/Cart/AddToCart">
+                <input type="hidden" name="id" value="@item.IdProduct" />
+                <button type="submit" class="btn btn-outline-primary btn-sm mt-1">Tambah ke Keranjang</button>
+            </form>
+        </tr>
+    }
+    </tbody>
+</table>

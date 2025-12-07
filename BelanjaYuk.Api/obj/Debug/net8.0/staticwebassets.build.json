@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "TLS4vTTkBNPxfT26fNk2CLjqCdQuWWU6z56Jz1oRgrI=",
+  "Source": "BelanjaYuk.Api",
+  "BasePath": "_content/BelanjaYuk.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

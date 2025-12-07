@@ -1,0 +1,14 @@
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\bin\Debug\net8.0\BelanjaYuk.Data.deps.json
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\bin\Debug\net8.0\BelanjaYuk.Data.runtimeconfig.json
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\bin\Debug\net8.0\BelanjaYuk.Data.dll
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\bin\Debug\net8.0\BelanjaYuk.Data.pdb
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\BelanjaYuk.Data.csproj.AssemblyReference.cache
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\BelanjaYuk.Data.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\BelanjaYuk.Data.AssemblyInfoInputs.cache
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\BelanjaYuk.Data.AssemblyInfo.cs
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\BelanjaYuk.Data.csproj.CoreCompileInputs.cache
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\BelanjaYuk.Data.dll
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\refint\BelanjaYuk.Data.dll
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\BelanjaYuk.Data.pdb
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\BelanjaYuk.Data.genruntimeconfig.cache
+C:\Users\Joyce Velensia\BelanjaYuk\BelanjaYuk.Data\obj\Debug\net8.0\ref\BelanjaYuk.Data.dll

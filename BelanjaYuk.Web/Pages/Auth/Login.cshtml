@@ -1,0 +1,70 @@
+@page
+@model BelanjaYuk.Web.Pages.Auth.LoginModel
+@{
+    ViewData["Title"] = "Login - BelanjaYuk";
+}
+
+<div class="container mt-5" style="max-width: 420px;">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="text-center mb-4">
+        <img src="/img/logo.png" width="60" />
+        <h4 class="mt-2">Hai, selamat datang kembali 👋</h4>
+        <p class="text-muted">Masuk pakai email atau nomor HP yang terdaftar.</p>
+    </div>
+
+    <form method="post">
+        <div class="mb-3">
+            <label>Email / No. HP</label>
+            <input asp-for="Input.EmailOrPhone" class="form-control" placeholder="contoh@mail.com / 0812xxxx" />
+            <span class="text-danger" asp-validation-for="Input.EmailOrPhone"></span>
+        </div>
+
+        <div class="mb-3 position-relative">
+            <label>Kata Sandi</label>
+            <div class="input-group">
+                <input asp-for="Input.Password" id="password" class="form-control" type="password" placeholder="Masukkan kata sandi" />
+                <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+                    👁️
+                </button>
+            </div>
+            <span class="text-danger" asp-validation-for="Input.Password"></span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+                <input asp-for="Input.RememberMe" class="form-check-input" />
+                <label class="form-check-label">Ingat saya</label>
+            </div>
+            <a href="#" class="text-decoration-none">Lupa kata sandi?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-3">Masuk</button>
+
+        @if (Model.ErrorMessage != null)
+        {
+            <div class="alert alert-danger text-center">@Model.ErrorMessage</div>
+        }
+
+        <div class="text-center">
+            <p class="mb-0 text-muted">Belum punya akun? <a asp-page="/Auth/Register" class="text-primary">Daftar sekarang</a></p>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const toggle = document.getElementById("togglePassword");
+        const passInput = document.getElementById("password");
+        toggle.addEventListener("click", () => {
+            passInput.type = passInput.type === "password" ? "text" : "password";
+        });
+    </script>
+}

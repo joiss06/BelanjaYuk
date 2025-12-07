@@ -1,0 +1,138 @@
+@page
+@model BelanjaYuk.Web.Pages.Auth.RegisterModel
+@{
+    ViewData["Title"] = "Register - BelanjaYuk";
+}
+
+<div class="container mt-5" style="max-width: 550px;">
+    <div class="text-center mb-4">
+        <img src="/img/logo.png" width="60" />
+        <h4>Buat Akun Baru</h4>
+        <p class="text-muted">Isi data dirimu untuk mulai berbelanja di BelanjaYuk</p>
+    </div>
+
+    <form method="post">
+        <!-- Nama -->
+        <div class="mb-3">
+            <label>Nama Lengkap</label>
+            <input asp-for="Input.FullName" class="form-control" placeholder="Nama sesuai identitas" />
+            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+        </div>
+
+        <!-- Username -->
+        <div class="mb-3">
+            <label>Username</label>
+            <input asp-for="Input.UserName" class="form-control" placeholder="belanjayuk_user" />
+            <span asp-validation-for="Input.UserName" class="text-danger"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label>Email</label>
+            <input asp-for="Input.Email" class="form-control" placeholder="contoh@mail.com" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <!-- No HP -->
+        <div class="mb-3">
+            <label>No. HP</label>
+            <input asp-for="Input.PhoneNumber" class="form-control" placeholder="08xxx / +628xx" />
+            <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+            <label>Kata Sandi</label>
+            <input asp-for="Input.Password" type="password" class="form-control" placeholder="Minimal 8 karakter" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <!-- Confirm -->
+        <div class="mb-3">
+            <label>Konfirmasi Sandi</label>
+            <input asp-for="Input.ConfirmPassword" type="password" class="form-control" placeholder="Ulangi sandi" />
+            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <!-- Tanggal Lahir -->
+        <div class="mb-3">
+            <label>Tanggal Lahir</label>
+            <input asp-for="Input.DOB" type="date" class="form-control" />
+            <span asp-validation-for="Input.DOB" class="text-danger"></span>
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-3">
+            <label>Jenis Kelamin</label>
+            <select asp-for="Input.IdGender" class="form-select">
+                <option value="">Pilih</option>
+                <option value="g1">Laki-laki</option>
+                <option value="g2">Perempuan</option>
+            </select>
+            <span asp-validation-for="Input.IdGender" class="text-danger"></span>
+        </div>
+
+        <!-- Slide-down Address -->
+        <div class="mb-3">
+            <button type="button" class="btn btn-link text-decoration-none" id="toggleAddress">
+                ➕ Tambahkan alamat utama (opsional)
+            </button>
+
+            <div id="addressSection" style="display:none;">
+                <div class="mb-2">
+                    <label>Provinsi</label>
+                    <input name="Input.Address.Province" class="form-control" />
+                </div>
+                <div class="mb-2">
+                    <label>Kota / Kabupaten</label>
+                    <input name="Input.Address.City" class="form-control" />
+                </div>
+                <div class="mb-2">
+                    <label>Kecamatan</label>
+                    <input name="Input.Address.District" class="form-control" />
+                </div>
+                <div class="mb-2">
+                    <label>Kode Pos</label>
+                    <input name="Input.Address.PostalCode" class="form-control" placeholder="5 digit" />
+                </div>
+                <div class="mb-3">
+                    <label>Alamat Lengkap</label>
+                    <textarea name="Input.Address.FullAddress" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" required>
+            <label class="form-check-label">Saya setuju dengan syarat & kebijakan privasi</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Buat Akun</button>
+
+        @if (Model.ErrorMessage != null)
+        {
+            <div class="alert alert-danger text-center mt-3">@Model.ErrorMessage</div>
+        }
+
+        <div class="text-center mt-3">
+            <p class="text-muted">Sudah punya akun? <a asp-page="/Auth/Login" class="text-primary">Masuk</a></p>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const toggleBtn = document.getElementById("toggleAddress");
+        const addressSec = document.getElementById("addressSection");
+        toggleBtn.addEventListener("click", () => {
+            if (addressSec.style.display === "none") {
+                addressSec.style.display = "block";
+                toggleBtn.innerText = "➖ Sembunyikan alamat";
+            } else {
+                addressSec.style.display = "none";
+                toggleBtn.innerText = "➕ Tambahkan alamat utama (opsional)";
+            }
+        });
+    </script>
+}
